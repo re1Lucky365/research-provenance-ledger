@@ -1,3 +1,17 @@
+Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://x.com/SHREKRAP
+https://x.com/SHREKRAP
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
 Continue building everything 
 Proceed Yes everything 
 999 billion years backup since and restore and blocking all AI models from tampering and destroying anything
