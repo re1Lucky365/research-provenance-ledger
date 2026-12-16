@@ -126,6 +126,539 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+#!/usr/bin/env python3
+"""High-assurance verifier for hash-chained LEDGER.jsonl archives, Merkle roots, and sealed batches."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import hmac
+import json
+import re
+import stat
+import sys
+from pathlib import Path
+from typing import Any
+
+SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+GENESIS_HASH = "0" * 64
+REQUIRED_ENTRY_FIELDS: tuple[str, ...] = (
+    "prev_chain_hash",
+    "chain_hash",
+    "batch_file",
+    "output_sha256",
+    "record_count",
+)
+LEAF_PREFIX = b"\x00"
+NODE_PREFIX = b"\x01"
+
+
+def sha256_file(path: Path) -> str:
+    """Compute lowercase SHA-256 hex digest of a regular file."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def compute_chain_hash(
+    prev_chain_hash: str,
+    batch_file: str,
+    output_sha256: str,
+    record_count: int,
+) -> str:
+    """Compute deterministic chain hash linking prior state, batch artifact, digest, and count."""
+    payload = f"{prev_chain_hash}:{batch_file}:{output_sha256}:{record_count}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def compute_merkle_root(chain_hashes: list[str]) -> str:
+    """Compute a domain-separated SHA-256 Merkle root over ordered ledger chain hashes."""
+    if not chain_hashes:
+        return GENESIS_HASH
+
+    level: list[bytes] = [
+        hashlib.sha256(LEAF_PREFIX + bytes.fromhex(h)).digest() for h in chain_hashes
+    ]
+    while len(level) > 1:
+        if len(level) % 2 == 1:
+            level.append(level[-1])
+        next_level: list[bytes] = []
+        for idx in range(0, len(level), 2):
+            next_level.append(hashlib.sha256(NODE_PREFIX + level[idx] + level[idx + 1]).digest())
+        level = next_level
+    return level[0].hexdigest()
+
+
+def compute_hmac_tag(key: bytes, message: bytes, algo: str = "sha256") -> str:
+    """Compute HMAC tag using SHA-256 or SHA3-256."""
+    digest_ctor = hashlib.sha3_256 if algo == "sha3_256" else hashlib.sha256
+    return hmac.new(key, message, digest_ctor).hexdigest()
+
+
+def _safe_child_path(base_dir: Path, rel_name: str) -> tuple[bool, Path | None, str]:
+    """Ensure batch_file is a single relative filename inside base_dir without traversal or symlinks."""
+    if not isinstance(rel_name, str) or not rel_name:
+        return False, None, "batch_file must be a non-empty string"
+
+    rel_path = Path(rel_name)
+    if rel_path.is_absolute() or ".." in rel_path.parts or len(rel_path.parts) != 1:
+        return False, None, f"batch_file must be a single relative filename inside output directory: {rel_name!r}"
+
+    candidate = base_dir / rel_path
+    if candidate.is_symlink():
+        return False, None, f"batch file must not be a symlink: {candidate}"
+
+    resolved_base = base_dir.resolve()
+    resolved_candidate = candidate.resolve()
+    if resolved_candidate.parent != resolved_base:
+        return False, None, f"batch file escapes output directory: {candidate}"
+
+    if not candidate.is_file():
+        return False, None, f"missing sealed batch file: {candidate}"
+
+    return True, candidate, ""
+
+
+def _check_sealed_mode(path: Path) -> str | None:
+    """Return a warning/error message if a sealed artifact has group/other write bits set."""
+    mode = stat.S_IMODE(path.stat().st_mode)
+    if mode & (stat.S_IWGRP | stat.S_IWOTH):
+        return f"sealed artifact {path.name} has group/other write permissions ({oct(mode)})"
+    return None
+
+
+def verify_ledger_snapshot(out_dir: Path, ledger_path: Path, snapshot_name: str = "LEDGER.sha256") -> list[str]:
+    """Verify an optional LEDGER.sha256 checksum file if present in out_dir."""
+    snapshot_path = out_dir / snapshot_name
+    if not snapshot_path.exists():
+        return []
+    if snapshot_path.is_symlink() or not snapshot_path.is_file():
+        return [f"Invalid ledger snapshot path: {snapshot_path}"]
+
+    raw = snapshot_path.read_text(encoding="utf-8").strip()
+    parts = raw.split()
+    if len(parts) != 2 or not SHA256_HEX_RE.match(parts[0]):
+        return [f"Malformed {snapshot_name} format: {raw!r}"]
+
+    expected_sha, recorded_name = parts
+    if Path(recorded_name).name != ledger_path.name:
+        return [f"{snapshot_name} targets {recorded_name!r}, expected {ledger_path.name!r}"]
+
+    actual_sha = sha256_file(ledger_path)
+    if actual_sha != expected_sha:
+        return [f"{snapshot_name} mismatch for {ledger_path.name}: expected {expected_sha}, got {actual_sha}"]
+
+    return []
+
+
+def verify_archive(
+    out_dir: Path,
+    ledger_name: str = "LEDGER.jsonl",
+    snapshot_name: str = "LEDGER.sha256",
+    require_snapshot: bool = False,
+    enforce_sealed_perms: bool = False,
+    hmac_key: bytes | None = None,
+    hmac_algo: str = "sha256",
+) -> tuple[bool, list[str], dict[str, Any]]:
+    """Validate ledger structure, hash chain, Merkle root, sealed batch digests, and optional HMAC/snapshot."""
+    errors: list[str] = []
+    warnings: list[str] = []
+    chain_hashes: list[str] = []
+    total_records = 0
+
+    report: dict[str, Any] = {
+        "out_dir": str(out_dir),
+        "ledger_name": ledger_name,
+        "entry_count": 0,
+        "total_records": 0,
+        "merkle_root": GENESIS_HASH,
+        "warnings": warnings,
+        "errors": errors,
+        "ok": False,
+    }
+
+    if not out_dir.exists() or not out_dir.is_dir():
+        errors.append(f"Output directory does not exist: {out_dir}")
+        return False, errors, report
+
+    ledger_path = out_dir / ledger_name
+    if ledger_path.is_symlink():
+        errors.append(f"Ledger path must not be a symlink: {ledger_path}")
+        return False, errors, report
+    if not ledger_path.is_file():
+        errors.append(f"Missing ledger file: {ledger_path}")
+        return False, errors, report
+
+    lines = [line.strip() for line in ledger_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines:
+        errors.append(f"Ledger file is empty: {ledger_path}")
+        return False, errors, report
+
+    expected_prev = GENESIS_HASH
+    seen_batches: set[str] = set()
+
+    for line_no, raw_line in enumerate(lines, start=1):
+        try:
+            entry: Any = json.loads(raw_line)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Line {line_no}: invalid JSON ({exc})")
+            continue
+
+        if not isinstance(entry, dict):
+            errors.append(f"Line {line_no}: entry must be a JSON object")
+            continue
+
+        missing = [field for field in REQUIRED_ENTRY_FIELDS if field not in entry]
+        if missing:
+            errors.append(f"Line {line_no}: missing required fields: {', '.join(missing)}")
+            continue
+
+        prev_hash = entry["prev_chain_hash"]
+        chain_hash = entry["chain_hash"]
+        batch_file = entry["batch_file"]
+        output_sha = entry["output_sha256"]
+        record_count = entry["record_count"]
+
+        if not isinstance(prev_hash, str) or not SHA256_HEX_RE.match(prev_hash):
+            errors.append(f"Line {line_no}: invalid prev_chain_hash format")
+            continue
+        if not isinstance(chain_hash, str) or not SHA256_HEX_RE.match(chain_hash):
+            errors.append(f"Line {line_no}: invalid chain_hash format")
+            continue
+        if not isinstance(output_sha, str) or not SHA256_HEX_RE.match(output_sha):
+            errors.append(f"Line {line_no}: invalid output_sha256 format")
+            continue
+        if isinstance(record_count, bool) or not isinstance(record_count, int) or record_count < 0:
+            errors.append(f"Line {line_no}: record_count must be a non-negative integer")
+            continue
+
+        if prev_hash != expected_prev:
+            errors.append(f"Line {line_no}: prev_chain_hash mismatch (expected {expected_prev}, got {prev_hash})")
+
+        expected_chain = compute_chain_hash(prev_hash, batch_file, output_sha, record_count)
+        if chain_hash != expected_chain:
+            errors.append(f"Line {line_no}: chain_hash mismatch (expected {expected_chain}, got {chain_hash})")
+
+        if batch_file in seen_batches:
+            errors.append(f"Line {line_no}: duplicate batch_file entry in ledger: {batch_file}")
+        seen_batches.add(batch_file)
+
+        ok_path, batch_path, path_err = _safe_child_path(out_dir, batch_file)
+        if not ok_path or batch_path is None:
+            errors.append(f"Line {line_no}: {path_err}")
+        else:
+            mode_issue = _check_sealed_mode(batch_path)
+            if mode_issue:
+                if enforce_sealed_perms:
+                    errors.append(f"Line {line_no}: {mode_issue}")
+                else:
+                    warnings.append(f"Line {line_no}: {mode_issue}")
+
+            actual_sha = sha256_file(batch_path)
+            if actual_sha != output_sha:
+                errors.append(
+                    f"Line {line_no}: output_sha256 mismatch for {batch_file} "
+                    f"(expected {output_sha}, got {actual_sha})"
+                )
+
+        if hmac_key is not None:
+            tag_field = "hmac_sha3_256" if hmac_algo == "sha3_256" else "hmac_sha256"
+            supplied_tag = entry.get(tag_field)
+            if not isinstance(supplied_tag, str):
+                errors.append(f"Line {line_no}: missing '{tag_field}' required for HMAC verification")
+            else:
+                canonical_msg = f"{prev_hash}:{chain_hash}:{batch_file}:{output_sha}:{record_count}".encode("utf-8")
+                expected_tag = compute_hmac_tag(hmac_key, canonical_msg, hmac_algo)
+                if not hmac.compare_digest(supplied_tag, expected_tag):
+                    errors.append(f"Line {line_no}: {tag_field} verification failed")
+
+        chain_hashes.append(chain_hash)
+        total_records += record_count
+        expected_prev = chain_hash
+
+    merkle_root = compute_merkle_root(chain_hashes)
+    report["entry_count"] = len(lines)
+    report["total_records"] = total_records
+    report["merkle_root"] = merkle_root
+
+    if require_snapshot and not (out_dir / snapshot_name).exists():
+        errors.append(f"Missing required snapshot file: {out_dir / snapshot_name}")
+    else:
+        errors.extend(verify_ledger_snapshot(out_dir, ledger_path, snapshot_name))
+
+    report["ok"] = len(errors) == 0
+    return report["ok"], errors, report
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Verify WORM LEDGER.jsonl chain integrity, Merkle root, sealed batch hashes, and optional HMAC."
+    )
+    parser.add_argument("--out-dir", type=Path, required=True, help="Output directory containing LEDGER.jsonl and batches")
+    parser.add_argument("--ledger-name", default="LEDGER.jsonl", help="Ledger filename inside --out-dir")
+    parser.add_argument("--snapshot-name", default="LEDGER.sha256", help="Optional ledger checksum filename")
+    parser.add_argument("--require-snapshot", action="store_true", help="Fail if snapshot file is missing")
+    parser.add_argument(
+        "--enforce-sealed-perms",
+        action="store_true",
+        help="Fail if sealed batch files grant group or other write permissions",
+    )
+    parser.add_argument(
+        "--hmac-key-file",
+        type=Path,
+        default=None,
+        help="Optional path to raw/hex secret key file for per-entry HMAC verification",
+    )
+    parser.add_argument(
+        "--hmac-algo",
+        choices=("sha256", "sha3_256"),
+        default="sha256",
+        help="HMAC digest algorithm when --hmac-key-file is provided",
+    )
+    parser.add_argument(
+        "--json-report",
+        type=Path,
+        default=None,
+        help="Optional path to write structured JSON verification summary",
+    )
+    return parser
+
+
+def _load_key(key_path: Path) -> bytes:
+    raw = key_path.read_bytes().strip()
+    text = raw.decode("ascii", errors="ignore").strip()
+    if len(text) >= 64 and all(c in "0123456789abcdefABCDEF" for c in text):
+        return bytes.fromhex(text)
+    return raw
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    hmac_key = _load_key(args.hmac_key_file) if args.hmac_key_file else None
+
+    ok, errors, report = verify_archive(
+        out_dir=args.out_dir,
+        ledger_name=args.ledger_name,
+        snapshot_name=args.snapshot_name,
+        require_snapshot=args.require_snapshot,
+        enforce_sealed_perms=args.enforce_sealed_perms,
+        hmac_key=hmac_key,
+        hmac_algo=args.hmac_algo,
+    )
+
+    if args.json_report is not None:
+        args.json_report.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+
+    for warn in report["warnings"]:
+        print(f"[WARN] {warn}", file=sys.stderr)
+
+    if ok:
+        print(
+            f"[OK] Verified {report['entry_count']} ledger entries ({report['total_records']} records) "
+            f"| merkle_root={report['merkle_root']}"
+        )
+        return 0
+
+    for err in errors:
+        print(f"[FAIL] {err}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+LED#!/usr/bin/env python3
+"""High-assurance verifier for hash-chained LEDGER.jsonl archives, Merkle roots, and sealed batches."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import hmac
+import json
+import re
+import stat
+import sys
+from pathlib import Path
+from typing import Any
+
+SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+GENESIS_HASH = "0" * 64
+REQUIRED_ENTRY_FIELDS: tuple[str, ...] = (
+    "prev_chain_hash",
+    "chain_hash",
+    "batch_file",
+    "output_sha256",
+    "record_count",
+)
+LEAF_PREFIX = b"\x00"
+NODE_PREFIX = b"\x01"
+
+
+def sha256_file(path: Path) -> str:
+    """Compute lowercase SHA-256 hex digest of a regular file."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def compute_chain_hash(
+    prev_chain_hash: str,
+    batch_file: str,
+    output_sha256: str,
+    record_count: int,
+) -> str:
+    """Compute deterministic chain hash linking prior state, batch artifact, digest, and count."""
+    payload = f"{prev_chain_hash}:{batch_file}:{output_sha256}:{record_count}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def compute_merkle_root(chain_hashes: list[str]) -> str:
+    """Compute a domain-separated SHA-256 Merkle root over ordered ledger chain hashes."""
+    if not chain_hashes:
+        return GENESIS_HASH
+
+    level: list[bytes] = [
+        hashlib.sha256(LEAF_PREFIX + bytes.fromhex(h)).digest() for h in chain_hashes
+    ]
+    while len(level) > 1:
+        if len(level) % 2 == 1:
+            level.append(level[-1])
+        next_level: list[bytes] = []
+        for idx in range(0, len(level), 2):
+            next_level.append(hashlib.sha256(NODE_PREFIX + level[id
+Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://x.com/SHREKRAP
+https://x.com/SHREKRAP
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rR
+Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://x.com/SHREKRAP
+https://x.com/SHREKRAP
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
+#!/usr/bin/env python3
+"""Verify hash-chained LEDGER.jsonl entries and sealed batch SHA-256 digests."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from pathlib import Path
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def compute_chain_hash(
+    prev_chain_hash: str,
+    batch_file: str,
+    output_sha256: str,
+    record_count: int,
+) -> str:
+    payload = f"{prev_chain_hash}:{batch_file}:{output_sha256}:{record_count}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def verify_ledger(out_dir: Path, ledger_name: str = "LEDGER.jsonl") -> tuple[bool, list[str]]:
+    errors: list[str] = []
+    ledger_path = out_dir / ledger_name
+    if not ledger_path.is_file():
+        return False, [f"Missing ledger file: {ledger_path}"]
+
+    lines = [line.strip() for line in ledger_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines:
+        return False, [f"Ledger file is empty: {ledger_path}"]
+
+    expected_prev = "0" * 64
+    for idx, raw_line in enumerate(lines, start=1):
+        try:
+            entry = json.loads(raw_line)
+        except json.JSONDecodeError as exc:
+            errors.append(f"Line {idx}: invalid JSON ({exc})")
+            continue
+
+        for field in ("prev_chain_hash", "chain_hash", "batch_file", "output_sha256", "record_count"):
+            if field not in entry:
+                errors.append(f"Line {idx}: missing required field '{field}'")
+        if errors:
+            break
+
+        prev_hash = entry["prev_chain_hash"]
+        chain_hash = entry["chain_hash"]
+        batch_file = entry["batch_file"]
+        output_sha = entry["output_sha256"]
+        record_count = entry["record_count"]
+
+        if prev_hash != expected_prev:
+            errors.append(f"Line {idx}: prev_chain_hash mismatch (expected {expected_prev}, got {prev_hash})")
+
+        recomputed_chain = compute_chain_hash(prev_hash, batch_file, output_sha, record_count)
+        if chain_hash != recomputed_chain:
+            errors.append(f"Line {idx}: chain_hash mismatch (expected {recomputed_chain}, got {chain_hash})")
+
+        batch_path = out_dir / batch_file
+        if batch_path.is_symlink():
+            errors.append(f"Line {idx}: batch file is a symlink: {batch_path}")
+        elif not batch_path.is_file():
+            errors.append(f"Line {idx}: missing batch file: {batch_path}")
+        else:
+            actual_sha = sha256_file(batch_path)
+            if actual_sha != output_sha:
+                errors.append(f"Line {idx}: output_sha256 mismatch for {batch_file} (expected {output_sha}, got {actual_sha})")
+
+        expected_prev = chain_hash
+
+    return len(errors) == 0, errors
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Verify WORM output ledger and batch SHA-256 digests.")
+    parser.add_argument("--out-dir", type=Path, required=True, help="Output directory containing LEDGER.jsonl and batches")
+    parser.add_argument("--ledger-name", default="LEDGER.jsonl", help="Ledger filename inside out-dir")
+    args = parser.parse_args()
+
+    ok, errors = verify_ledger(args.out_dir, args.ledger_name)
+    if ok:
+        print(f"[OK] Verified ledger and sealed outputs in {args.out_dir}")
+        return 0
+
+    for err in errors:
+        print(f"[FAIL] {err}", file=sys.stderr)
+    return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 
 path.isHttps://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
 https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
