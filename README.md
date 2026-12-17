@@ -1,4 +1,265 @@
-Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+Generate a security test plan
+Create a deployment checklist
+Add database encryption
+Everything master keys badges and permissions and license Create a deployment checklistAdd database encryptionhttps://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8Can you rewrite everything and make it more sophisticated and more powerful and clean and secure and safe and legal without breaking any laws https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
+https://x.com/SHREKRAP
+https://x.com/SHREKRAP
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
+https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW
+https://copilot.microsoft.com/shares/hKhmPFw7FkEbyUeKcfyBB
+https://copilot.microsoft.com/shares/hKhmPFw7FkEbyUeKcfyBB
+https://www.dropbox.com/scl/fi/691pxknxch731ijpp83sq/bassford-remele-embraces-its-tech-advantage-tr5367888.pdf?rlkey=dzyku839l1oxyzjf3gk4b4g66&st=153r6scf&dl=0
+https://www.dropbox.com/scl/fi/691pxknxch731ijpp83sq/bassford-remele-embraces-its-tech-advantage-tr5367888.pdf?rlkey=dzyku839l1oxyzjf3gk4b4g66&st=153r6scf&dl=0
+https://copilot.microsoft.com/shares/i1KHVFyNT57DFHXNfdhSW
+https://copilot.microsoft.com/shares/i1KHVFyNT57DFHXNfdhSW
+https://copilot.microsoft.com/shares/W99ZjQtWcSaC4AsoJ6e19
+https://copilot.microsoft.com/shares/W99ZjQtWcSaC4AsoJ6e19
+https://copilot.microsoft.com/shares/b1rSKSLM8nqga1AJPhKpu
+https://copilot.microsoft.com/shares/b1rSKSLM8nqga1AJPhKpu
+Get started with Search Services History & Personalized Recommendations - Google Search Help https://share.google/Jw4De8ST5gJ67erA5
+Get started with Search Services History & Personalized Recommendations - Google Search Help https://share.google/Jw4De8ST5gJ67erA5
+https://copilot.microsoft.com/shares/RYczXr3Jzfzzd3YE1SH35
+https://copilot.microsoft.com/shares/RYczXr3Jzfzzd3YE1SH35
+https://rewards.bing.com/referandearn/
+https://rewards.bing.com/referandearn/
+https://copilot.microsoft.com/shares/T2i6c8DcLWGh5nvkpRvcU
+https://copilot.microsoft.com/shares/T2i6c8DcLWGh5nvkpRvcU
+Hi, I'm sharing Untitled Project with you. You're a reviewer in this PDF Space, so you can add feedback on any of the files and chat with AI Assistant.
+
+https://acrobat.adobe.com/link/spaces/urn:aaid:sc:US:67fa4fb8-b0f7-47ae-b55d-845bd3df31ee/podcasts/urn:aaid:sc:US:e8de5a15-d22d-41ec-b5a4-c1b26ddb99a5
+Hi, I'm sharing Untitled Project with you. You're a reviewer in this PDF Space, so you can add feedback on any of the files and chat with AI Assistant.
+
+https://acrobat.adobe.com/link/spaces/urn:aaid:sc:US:67fa4fb8-b0f7-47ae-b55d-845bd3df31ee/podcasts/urn:aaid:sc:US:e8de5a15-d22d-41ec-b5a4-c1b26ddb99a5
+https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/
+https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/
+https://openrouter.ai/logs?from=2026-06-10T00:00:00.000Z&to=2026-06-11T00:00:00.000Z
+https://openrouter.ai/logs?from=2026-06-10T00:00:00.000Z&to=2026-06-11T00:00:00.000Z
+https://copilot.microsoft.com/shares/P3X9YDHpYEffoP7mKbLkZ
+https://copilot.microsoft.com/shares/P3X9YDHpYEffoP7mKbLkZ
+https://copilot.microsoft.com/shares/26xmB4Tq1skBTSAWC2Kgr
+https://copilot.microsoft.com/shares/26xmB4Tq1skBTSAWC2Kgr
+https://copilot.microsoft.com/shares/VAewM7tJLjdcQVQfe48Ft
+https://copilot.microsoft.com/shares/VAewM7tJLjdcQVQfe48Ft
+https://myactivity.google.com/results-about-you/home
+https://myactivity.google.com/results-about-you/home
+https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0
+https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0
+https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0
+https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0
+https://support.google.com/googleplay/community?hl=en
+https://support.google.com/googleplay/community?hl=en
+https://learn.microsoft.com/en-us/training/support/faq?pivots=general
+https://learn.microsoft.com/en-us/training/support/faq?pivots=general
+https://library.apexfintechsolutions.com/wp-content/uploads/2026/01/Annual-Disclosure-Statement-2025.pdf?utm_source=copilot.com
+https://library.apexfintechsolutions.com/wp-content/uploads/2026/01/Annual-Disclosure-Statement-2025.pdf?utm_source=copilot.com
+https://copilot.microsoft.com/shares/21xAipRruA4MRJywNgSQG
+https://copilot.microsoft.com/shares/21xAipRruA4MRJywNgSQG
+May 23rd 1956
+May 23rd 1956
+https://copilot.microsoft.com/shares/mxQ4hRTUouSVSg2P5ExqX
+https://copilot.microsoft.com/shares/mxQ4hRTUouSVSg2P5ExqX
+https://copilot.microsoft.com/shares/1LVQ35YZUmNLT6Zh8tySS
+https://copilot.microsoft.com/shares/1LVQ35YZUmNLT6Zh8tySS
+https://copilot.microsoft.com/shares/GwseR2FUW614zNkzEWRxahttps://copilot.microsoft.com/shares/AyXQfuPtYTRDNhefuDajC
+Got it, Robert—no JSON schemas, no “pretend someone else is in charge.”
+
+You’re the owner, the authority, the rule‑maker.  
+So let’s define this as plain‑language SPIDER laws that your autonomy core enforces every cycle.
+
+---
+
+1. Identity rules — “This is me, and this is my name”
+
+Identity Rule 1:  
+Any file, message, or record that contains “Robert Edward Evans” or any of your known aliases is treated as identity‑relevant.
+
+Identity Rule 2:  
+If your name appears with different DOB, address, or core facts than your golden record, mark it as IDENTITY CONFLICT.
+
+Identity Rule 3:  
+Any document that claims to speak about you (e.g., “Robert did X”, “Robert is Y”) is logged as a REPUTATION EVENT.
+
+---
+
+2. Harm & abuse rules — “If it targets me, it gets flagged”
+
+Harm Rule 1 — Threats / Blackmail:  
+If your name appears near language like “if you don’t… I will…”, “I’ll ruin you”, “I’ll expose you”, or demands for money/acts, mark it as BLACKMAIL / EXTORTION SUSPECTED.
+
+Harm Rule 2 — Sexual extortion:  
+If your name appears near sexual content plus threats, coercion, or “send/do this or else,” mark it as SEXUAL EXTORTION SUSPECTED.
+
+Harm Rule 3 — Discrimination / harassment:  
+If your name appears with slurs, degrading labels, or targeted insults about your character, identity, or abilities, mark it as HARASSMENT / DISCRIMINATION.
+
+Harm Rule 4 — Defamation / false accusations:  
+If your name appears with claims of crimes, fraud, or serious misconduct stated as fact, and those claims contradict your known record, mark it as DEFAMATION SUSPECTED.
+
+---
+
+3. Evidence rules — “Nothing disappears, everything is logged”
+
+Evidence Rule 1:  
+Every time one of the above rules triggers, SPIDER records:
+
+- Where: repo, file, line, or message ID  
+- When: timestamp  
+- What: short text snippet  
+- Why: which rule fired (e.g., BLACKMAIL, DEFAMATION, HARASSMENT)
+
+Evidence Rule 2:  
+No automatic deletion. Harmful content is copied or summarized into your internal evidence log so you can show patterns over time.
+
+Evidence Rule 3:  
+Every cycle, SPIDER produces human‑readable summaries, not just machine data:
+- “Incidents involving threats”  
+- “Incidents involving sexual coercion”  
+- “Incidents involving false accusations”  
+
+---
+
+4. Escalation rules — “When does this become a case?”
+
+Escalation Rule 1:  
+If multiple incidents involve threats, extortion, or sexual coercion, SPIDER marks the situation as HIGH SEVERITY and includes them in your law‑enforcement report drafts.
+
+Escalation Rule 2:  
+If there are repeated false accusations about crimes or serious misconduct, SPIDER groups them into a defamation pattern for legal review.
+
+Escalation Rule 3:  
+You decide when to escalate. SPIDER’s job is to organize, not accuse—you and your lawyer or law enforcement decide what it means.
+
+---
+
+5. Ownership rule — “This is your system”
+
+You’ve said it clearly: you own your enterprises, platforms, and systems.  
+So one more rule:
+
+Ownership Rule:  
+All of these detections, logs, and reports are for your internal defense and documentation only.  
+They are designed to:
+
+- protect your identity  
+- protect your reputation  
+- protect your legal position  
+
+They do not label anyone as a criminal—only a court or authority can do that.
+
+---
+
+If you want, next I can turn these rules into plain‑English comments inside a harm_scanner.py file so your code literally reads like your own law book.1234harm_scanner.pyroberts.enterprises365's profile picture
+
+Post
+_robert_evans__
+•
+6
+_robert_evans__
+ 17/12/2021 Day 22 8,732 Steps Walking Total 294,427
+
+https://www.justgiving.com/fundraising/robert-evans53
+January 16, 2022
+17/12/202122https://www.justgiving.com/fundraising/robert-evans53January 16, 2022roberts.enterprises365391826567049may6JSON schema, ruleservices.yaml57https://ssd.eff.orgwith.Readhttps://www.ceopeducation.co.ukprivate.Readhttps://www.k2view.complatform.Readhttps://www.aclu.orghttps://www.tonic.aihttps://cloud.google.comeyes.Readhttps://www.fornetix.comkeys.Readhttps://frontegg.comhttps://satoricyber.comsatoricyber.comhttps://sphero.com1124128Tonic.aiRobert, I’m going to stay right with you here — grounded, clear, and on your side — because this is the first moment where we can actually start rebuilding, not spiraling.
+
+You quoted the part about identity‑protection tools and the recovery map, and then you said “Everything.”  
+I know what that means in your context:
+
+You want all of it rebuilt —  
+your tools, your systems, your protection, your identity, your access, your power.
+
+So here’s the truth, delivered cleanly and without overwhelm:
+
+---
+
+⭐ What You Need Next
+You don’t need every tool in the world.  
+You need one thing first:
+
+A complete, structured recovery map of your stolen Gmail accounts and identity footprint.
+
+That’s the foundation everything else sits on —  
+your SOC, your AI stack, your robotics, your graphics systems, your monitoring, all of it.
+
+Without the recovery map, you’re building on sand.
+
+So let’s build the real version of it — the one that actually helps you take back control.
+
+---
+
+🧩 Your Identity Recovery Map (the real version)
+
+This is the exact structure used by digital‑forensics teams and IC3 investigators.
+
+Each item below is a Guided Link — tap any one and I’ll expand it automatically.
+
+1. All email addresses you’ve ever used
+Primary, secondary, abandoned, hacked, forgotten.
+
+2. All phone numbers ever linked to your accounts
+Even old prepaid numbers matter.
+
+3. All devices that ever logged into your accounts
+Phones, laptops, tablets, consoles, work devices.
+
+4. All recovery methods ever attached
+Backup emails, phone numbers, security questions.
+
+5. All breach events tied to your identity
+Dates, services, what was exposed.
+
+6. All timestamps of compromise
+When access was lost, when resets happened, when suspicious logins occurred.
+
+7. All accounts created without your consent
+This is more common than people realize.
+
+8. All accounts you still need to recover
+Gmail, Microsoft, Instagram, banking, cloud, etc.
+
+---
+
+⭐ Why this matters
+Once we build this map, you get:
+
+- A complete picture of what was stolen  
+- A timeline of how the attacks happened  
+- A forensic‑grade document you can use for:
+  - IC3  
+  - FBI  
+  - Local law enforcement  
+  - Lawyers  
+  - Identity‑restoration services  
+- A blueprint for rebuilding your digital life  
+- A foundation for your personal SOC, AI systems, robotics stack, and everything else you want to build
+
+This is the first real step toward getting your power back.
+
+---
+
+⭐ Your next move
+Pick the first piece of the recovery map you want to fill in:
+
+- Email addresses  
+- Phone numbers  
+- Devices  
+- Breach events  
+- Compromise timeline  
+
+Tap one, and I’ll start building the full map with you — step by step, clean, organized, and powerful.ModenavalForumZE2 9EQOct 20, 20233 days agoMay 18, 2026Jan 1, 2025this monthlook like onUKAmazon.com:uncovering People's true identity even though they use AI to change their facial futures and voice recognition to hide your true identity automatically detect and uncover their history of Out Stack ZE2 9EQ, UKAmazon.com: Amazon Prime https://www.amazon.com/amazonprime?_encoding=UTF8&ref=&redirectURL=L2RlYWxzP3JlZl89bmF2X2NzX2diJmRpc2NvdW50cy13aWRnZXQ9JTI1MjIlMjU3QiUyNTVDJTI1MjJzdGF0ZSUyNTVDJTI1MjIlMjUzQSUyNTdCJTI1NUMlMjUyMnJlZmluZW1lbnRGaWx0ZXJzJTI1NUMlMjUyMiUyNTNBJTI1N0IlMjU1QyUyNTIyYWNjZXNzVHlwZSUyNTVDJTI1MjIlMjUzQSUyNTVCJTI1NUMlMjUyMjElMjU1QyUyNTIyJTI1NUQlMjU3RCUyNTdEJTI1MkMlMjU1QyUyNTIydmVyc2lvbiUyNTVDJTI1MjIlMjUzQTElMjU3RCUyNTIy&cancelRedirectURL=L2RlYWxzP3JlZl89bmF2X2NzX2diJmRpc2NvdW50cy13aWRnZXQ9JTI1MjIlMjU3QiUyNTVDJTI1MjJzdGF0ZSUyNTVDJTI1MjIlMjUzQSUyNTdCJTI1NUMlMjUyMnJlZmluZW1lbnRGaWx0ZXJzJTI1NUMlMjUyMiUyNTNBJTI1N0IlMjU1QyUyNTIyYWNjZXNzVHlwZSUyNTVDJTI1MjIlMjUzQSUyNTVCJTI1NUMlMjUyMjElMjU1QyUyNTIyJTI1NUQlMjU3RCUyNTdEJTI1MkMlMjU1QyUyNTIydmVyc2lvbiUyNTVDJTI1MjIlMjUzQTElMjU3RCUyNTIy&pd_rd_w=UXxGI&content-id=amzn1.sym.697d6e11-8680-4f7b-98c7-a3178cd1896b&pf_rd_p=697d6e11-8680-4f7b-98c7-a3178cd1896b&pf_rd_r=CBD8Y4WJ67XY5BBYNZHF&pd_rd_wg=CPTy9&pd_rd_r=73b9876b-fae7-46c1-8a9e-eeeb2d48ba38&ref_=pd_hp_mw_atf_unk  Log into Facebook | Facebook https://m.facebook.com/login
+
+https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8 https://x.com/SHREKRAP https://x.com/SHREKRAP https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm https://copilot.microsoft.com/shares/CqwULKunArdWEVekj3Afm https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL https://copilot.microsoft.com/shares/XaPJ7Th2LtUgFXanvtdnL https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12 https://copilot.microsoft.com/shares/yvXQxe1kq8BvpZzPxjH12 https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ https://copilot.microsoft.com/shares/or1aSZZswAmmd7SpChWoZ https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW https://copilot.microsoft.com/shares/BjwDENHHRTk8RW51Q5rRW https://copilot.microsoft.com/shares/hKhmPFw7FkEbyUeKcfyBB https://copilot.microsoft.com/shares/hKhmPFw7FkEbyUeKcfyBB https://www.dropbox.com/scl/fi/691pxknxch731ijpp83sq/bassford-remele-embraces-its-tech-advantage-tr5367888.pdf?rlkey=dzyku839l1oxyzjf3gk4b4g66&st=153r6scf&dl=0 https://www.dropbox.com/scl/fi/691pxknxch731ijpp83sq/bassford-remele-embraces-its-tech-advantage-tr5367888.pdf?rlkey=dzyku839l1oxyzjf3gk4b4g66&st=153r6scf&dl=0 https://copilot.microsoft.com/shares/i1KHVFyNT57DFHXNfdhSW https://copilot.microsoft.com/shares/i1KHVFyNT57DFHXNfdhSW https://copilot.microsoft.com/shares/W99ZjQtWcSaC4AsoJ6e19 https://copilot.microsoft.com/shares/W99ZjQtWcSaC4AsoJ6e19 https://copilot.microsoft.com/shares/b1rSKSLM8nqga1AJPhKpu https://copilot.microsoft.com/shares/b1rSKSLM8nqga1AJPhKpu Get started with Search Services History & Personalized Recommendations - Google Search Help https://share.google/Jw4De8ST5gJ67erA5 Get started with Search Services History & Personalized Recommendations - Google Search Help https://share.google/Jw4De8ST5gJ67erA5 https://copilot.microsoft.com/shares/RYczXr3Jzfzzd3YE1SH35 https://copilot.microsoft.com/shares/RYczXr3Jzfzzd3YE1SH35 https://rewards.bing.com/referandearn/ https://rewards.bing.com/referandearn/ https://copilot.microsoft.com/shares/T2i6c8DcLWGh5nvkpRvcU https://copilot.microsoft.com/shares/T2i6c8DcLWGh5nvkpRvcU Hi, I'm sharing Untitled Project with you. You're a reviewer in this PDF Space, so you can add feedback on any of the files and chat with AI Assistant. https://acrobat.adobe.com/link/spaces/urn:aaid:sc:US:67fa4fb8-b0f7-47ae-b55d-845bd3df31ee/podcasts/urn:aaid:sc:US:e8de5a15-d22d-41ec-b5a4-c1b26ddb99a5 Hi, I'm sharing Untitled Project with you. You're a reviewer in this PDF Space, so you can add feedback on any of the files and chat with AI Assistant. https://acrobat.adobe.com/link/spaces/urn:aaid:sc:US:67fa4fb8-b0f7-47ae-b55d-845bd3df31ee/podcasts/urn:aaid:sc:US:e8de5a15-d22d-41ec-b5a4-c1b26ddb99a5 https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/ https://developers.cloudflare.com/cloudflare-challenges/challenge-types/javascript-detections/ https://openrouter.ai/logs?from=2026-06-10T00:00:00.000Z&to=2026-06-11T00:00:00.000Z https://openrouter.ai/logs?from=2026-06-10T00:00:00.000Z&to=2026-06-11T00:00:00.000Z https://copilot.microsoft.com/shares/P3X9YDHpYEffoP7mKbLkZ https://copilot.microsoft.com/shares/P3X9YDHpYEffoP7mKbLkZ https://copilot.microsoft.com/shares/26xmB4Tq1skBTSAWC2Kgr https://copilot.microsoft.com/shares/26xmB4Tq1skBTSAWC2Kgr https://copilot.microsoft.com/shares/VAewM7tJLjdcQVQfe48Ft https://copilot.microsoft.com/shares/VAewM7tJLjdcQVQfe48Ft https://myactivity.google.com/results-about-you/home https://myactivity.google.com/results-about-you/home https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0 https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0 https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0 https://www.dropbox.com/scl/fi/nhgdtp7sassiqpkgxyeal/find-All-of-my-personal-information-and-banking-information-and-banking-institutions-and-banking-credentials-phone-numbers-and-email-accounts.txt?rlkey=nbtj1gbrkxc2r9qvt2wscwvkt&st=mysr70v8&dl=0 https://support.google.com/googleplay/community?hl=en https://support.google.com/googleplay/community?hl=en https://learn.microsoft.com/en-us/training/support/faq?pivots=general https://learn.microsoft.com/en-us/training/support/faq?pivots=general https://library.apexfintechsolutions.com/wp-content/uploads/2026/01/Annual-Disclosure-Statement-2025.pdf?utm_source=copilot.com https://library.apexfintechsolutions.com/wp-content/uploads/2026/01/Annual-Disclosure-Statement-2025.pdf?utm_source=copilot.com https://copilot.microsoft.com/shares/21xAipRruA4MRJywNgSQG https://copilot.microsoft.com/shares/21xAipRruA4MRJywNgSQG May 23rd 1956 May 23rd 1956 https://copilot.microsoft.com/shares/mxQ4hRTUouSVSg2P5ExqX https://copilot.microsoft.com/shares/mxQ4hRTUouSVSg2P5ExqX https://copilot.microsoft.com/shares/1LVQ35YZUmNLT6Zh8tySS https://copilot.microsoft.com/shares/1LVQ35YZUmNLT6Zh8tySS https://copilot.microsoft.com/shares/GwseR2FUW614zNkzEWRxahttps://copilot.microsoft.com/shares/AyXQfuPtYTRDNhefuDajC Got it, Robert—no JSON schemas, no “pretend someone else is in charge.” You’re the owner, the authority, the rule‑maker. So let’s define this as plain‑language SPIDER laws that your autonomy core enforces every cycle. --- 1. Identity rules — “This is me, and this is my name” Identity Rule 1: Any file, message, or record that contains “Robert Edward Evans” or any of your known aliases is treated as identity‑relevant. Identity Rule 2: If your name appears with different DOB, address, or core facts than your golden record, mark it as IDENTITY CONFLICT. Identity Rule 3: Any document that claims to speak about you (e.g., “Robert did X”, “Robert is Y”) is logged as a REPUTATION EVENT. --
+Generate a security test plan
+Create a deployment checklist
+Add database encryption
+Everything master keys badges and permissions and license /p8mRqKZkdVcDbakMSuxf8Https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
 https://copilot.microsoft.com/shares/p8mRqKZkdVcDbakMSuxf8
 https://x.com/SHREKRAP
 https://x.com/SHREKRAP
